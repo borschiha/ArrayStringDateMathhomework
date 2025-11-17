@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 4</title>
+</head>
+
+<body>
+    <h2>Аудиторії академії</h2>
+    <script>
+        let classrooms = [
+            { name: "Ауд. 101", seats: 15, faculty: "Математика" },
+            { name: "Ауд. 202", seats: 20, faculty: "Фізика" },
+            { name: "Ауд. 303", seats: 12, faculty: "Математика" },
+            { name: "Ауд. 404", seats: 18, faculty: "Інформатика" }
+        ];
+
+        let group = { name: "ФМ-12", students: 14, faculty: "Математика" };
+
+
+        function showAll() {
+            document.writeln(classrooms);
+        }
+
+        function showForFaculty(faculty) {
+            return classrooms.filter(room => room.faculty === faculty);
+        }
+
+        function suitableForGroup(group) {
+            return classrooms.filter(room =>
+                room.faculty === group.faculty &&
+                room.seats >= group.students
+            );
+        }
+
+        function sortBySeats() {
+            classrooms.sort((a, b) => a.seats - b.seats);
+        }
+
+        function sortByName() {
+            classrooms.sort((a, b) => a.name.localeCompare(b.name));
+        }
+        showAll();
+        document.writeln(showForFaculty("Математика"));
+        document.writeln(suitableForGroupsuitableForGroup(group));
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 1</title>
+</head>
+
+<body>
+    <h2>Список покупок</h2>
+    <script>
+        let shoppingList = [
+            { name: "Хліб", quantity: 1, bought: false },
+            { name: "Молоко", quantity: 2, bought: true },
+            { name: "Яйця", quantity: 10, bought: false }
+        ];
+
+        // 1. 
+        function showList() {
+            const notBought = shoppingList.filter(item => !item.bought);
+            const bought = shoppingList.filter(item => item.bought);
+            document.writeln("Список покупок:");
+            document.writeln([...notBought, ...bought]);
+        }
+
+        // 2. 
+        function addPurchase(name, quantity) {
+            let item = shoppingList.find(x => x.name === name);
+            if (item) {
+                item.quantity += quantity;
+            } else {
+                shoppingList.push({ name, quantity, bought: false });
+            }
+        }
+
+        // 3. 
+        function buyItem(name) {
+            let item = shoppingList.find(x => x.name === name);
+            if (item) item.bought = true;
+        }
+
+        showList();
+        addPurchase("Молоко" , 4);
+        buyItem("Хліб");
+        showList();
+    </script>
+</body>
+
+</html>

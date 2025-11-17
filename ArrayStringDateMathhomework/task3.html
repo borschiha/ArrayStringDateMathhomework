@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 3</title>
+</head>
+
+<body>
+    <h2>Масив CSS стилів + document.write()</h2>
+    <script>
+        let styles = [
+            { name: "color", value: "blue" },
+            { name: "font-size", value: "20px" },
+            { name: "text-decoration", value: "underline" },
+            { name: "text-align", value: "center" }
+        ];
+
+        function printStyledText(styles, text) {
+            let styleString = styles.map(s => `${s.name}:${s.value}`).join("; ");
+            document.write(`<p style="${styleString}">${text}</p>`);
+        }
+        printStyledText(styles, "Привіт! Це стилізований текст.");
+    </script>
+</body>
+
+</html>
